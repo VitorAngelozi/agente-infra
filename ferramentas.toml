@@ -1,0 +1,33 @@
+# O que o agente PODE fazer. O que não está aqui, ele não consegue executar.
+#
+# [nome_da_ferramenta]
+# descricao = o que a IA lê para decidir quando usar
+# comando   = o que roda no servidor
+# confirmar = true faz o programa pedir seu "s" antes de rodar
+
+[ver_disco]
+descricao = "Mostra o espaço em disco total, usado e livre do servidor."
+comando = "df -h /"
+confirmar = false
+
+[ver_memoria]
+descricao = "Mostra a memória RAM total, usada e disponível do servidor."
+comando = "free -h"
+confirmar = false
+
+[ver_atividade]
+descricao = "Mostra há quanto tempo o servidor está ligado e a carga da CPU."
+comando = "uptime"
+confirmar = false
+
+[ver_falhas]
+descricao = "Lista os serviços do servidor que estão com falha."
+comando = "systemctl --failed --no-pager"
+confirmar = false
+
+# Toda ferramenta que ALTERA algo deve usar confirmar = true. Exemplo:
+#
+# [atualizar_projeto]
+# descricao = "Atualiza o projeto no servidor com a versão mais nova da main."
+# comando = "/caminho/do/seu/script-de-deploy.sh"
+# confirmar = true
